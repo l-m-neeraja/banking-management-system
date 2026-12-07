@@ -1,0 +1,81 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.banking.controller.DashboardController">
+
+    <top>
+        <HBox alignment="CENTER_RIGHT" spacing="15"
+              styleClass="dashboard-header">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="welcomeLabel"
+                       text="Welcome"
+                       styleClass="heading"/>
+
+                <Label fx:id="accountNumberLabel"
+                       text="Account Number"
+                       styleClass="subtitle"/>
+            </VBox>
+
+            <Button text="Logout"
+                    onAction="#logout"
+                    styleClass="secondary-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="25">
+            <padding>
+                <Insets top="35" right="30" bottom="35" left="30"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="10"
+                  styleClass="balance-card">
+                <Label text="Available Balance"
+                       styleClass="subtitle"/>
+
+                <Label fx:id="balanceLabel"
+                       text="₹ 0.00"
+                       styleClass="balance"/>
+            </VBox>
+
+            <Label text="Account Services"
+                   styleClass="section-heading"/>
+
+            <GridPane hgap="15" vgap="15" maxWidth="500">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <Button text="Deposit Money"
+                        onAction="#openDeposit"
+                        maxWidth="Infinity"
+                        GridPane.columnIndex="0"
+                        GridPane.rowIndex="0"/>
+
+                <Button text="Withdraw Money"
+                        onAction="#openWithdrawal"
+                        maxWidth="Infinity"
+                        styleClass="secondary-button"
+                        GridPane.columnIndex="1"
+                        GridPane.rowIndex="0"/>
+
+                <Button text="Transaction History"
+                        onAction="#openHistory"
+                        maxWidth="Infinity"
+                        GridPane.columnIndex="0"
+                        GridPane.columnSpan="2"
+                        GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+    </center>
+
+</BorderPane>

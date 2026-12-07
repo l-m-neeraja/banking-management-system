@@ -1,0 +1,62 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.banking.controller.TransactionHistoryController">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="25" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <Label text="Transaction History"
+                   styleClass="heading"/>
+
+            <Label text="Review your account activity"
+                   styleClass="subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="10" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <TableView fx:id="transactionTable"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+                    <TableColumn fx:id="typeColumn"
+                                 text="Type"
+                                 prefWidth="110"/>
+
+                    <TableColumn fx:id="amountColumn"
+                                 text="Amount"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="dateColumn"
+                                 text="Date &amp; Time"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="descriptionColumn"
+                                 text="Description"
+                                 prefWidth="200"/>
+                </columns>
+
+                <placeholder>
+                    <Label text="No transactions yet."/>
+                </placeholder>
+            </TableView>
+
+            <Button text="Back to Dashboard"
+                    onAction="#goBack"
+                    maxWidth="200"/>
+        </VBox>
+    </center>
+
+</BorderPane>

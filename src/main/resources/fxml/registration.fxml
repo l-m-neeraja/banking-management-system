@@ -1,0 +1,36 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.banking.controller.RegistrationController">
+
+    <VBox alignment="CENTER" spacing="16" maxWidth="360">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30"/>
+        </padding>
+
+        <Label text="Create Account" styleClass="heading"/>
+        <Label text="Register for your banking account"
+               styleClass="subtitle"/>
+
+        <TextField fx:id="nameField"
+                   promptText="Enter your full name"/>
+
+        <PasswordField fx:id="pinField"
+                       promptText="Create a 4–6 digit PIN"/>
+
+        <PasswordField fx:id="confirmPinField"
+                       promptText="Confirm your PIN"/>
+
+        <Button text="Create Account"
+                maxWidth="Infinity"
+                onAction="#handleRegistration"/>
+
+        <Hyperlink text="Already have an account? Login"
+                   onAction="#goToLogin"/>
+    </VBox>
+
+</StackPane>

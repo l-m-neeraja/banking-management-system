@@ -1,0 +1,58 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.banking.controller.TransactionController">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="25" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <Label fx:id="screenTitleLabel"
+                   text="Transaction"
+                   styleClass="heading"/>
+
+            <Label text="Enter the amount for this transaction"
+                   styleClass="subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="18" maxWidth="380">
+            <padding>
+                <Insets top="25" right="30" bottom="25" left="30"/>
+            </padding>
+
+            <Label text="Available Balance"
+                   styleClass="subtitle"/>
+
+            <Label fx:id="balanceLabel"
+                   text="₹ 0.00"
+                   styleClass="balance"/>
+
+            <TextField fx:id="amountField"
+                       promptText="Enter amount"
+                       maxWidth="Infinity"/>
+
+            <Button fx:id="depositButton"
+                    text="Confirm Deposit"
+                    onAction="#handleDeposit"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="withdrawalButton"
+                    text="Confirm Withdrawal"
+                    onAction="#handleWithdrawal"
+                    maxWidth="Infinity"
+                    styleClass="secondary-button"/>
+
+            <Hyperlink text="Back to Dashboard"
+                       onAction="#goToDashboard"/>
+        </VBox>
+    </center>
+
+</BorderPane>
